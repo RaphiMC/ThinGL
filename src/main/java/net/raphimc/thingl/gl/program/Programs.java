@@ -20,6 +20,7 @@ package net.raphimc.thingl.gl.program;
 import net.lenni0451.commons.lazy.Lazy;
 import net.raphimc.thingl.gl.program.post.impl.ColorTweakProgram;
 import net.raphimc.thingl.gl.program.post.impl.GaussianBlurProgram;
+import net.raphimc.thingl.gl.program.post.impl.GrayscaleProgram;
 import net.raphimc.thingl.gl.program.post.impl.KawaseBlurProgram;
 import net.raphimc.thingl.gl.program.post.impl.MSAAProgram;
 import net.raphimc.thingl.gl.program.post.impl.OutlineProgram;
@@ -135,6 +136,16 @@ public class Programs {
         return program;
     });
 
+    private final Lazy<GrayscaleProgram> grayscale = Lazy.of(() -> {
+        final DefinesMap defines = new DefinesMap();
+        for (GrayscaleProgram.ConversionMode mode : GrayscaleProgram.ConversionMode.values()) {
+            defines.putUnsignedInt("CONVERSION_MODE_" + mode.name(), mode.ordinal());
+        }
+        final GrayscaleProgram program = new GrayscaleProgram(this.shaderLoader.get("post/post_processing", VERTEX), this.shaderLoader.get("post/grayscale", FRAGMENT, defines));
+        program.setDebugName("grayscale");
+        return program;
+    });
+
     private final Lazy<OutlineProgram> outline = Lazy.of(() -> {
         final DefinesMap defines = new DefinesMap();
         defines.putUnsignedInt("STYLE_OUTER_BIT", OutlineProgram.STYLE_OUTER_BIT);
@@ -227,6 +238,10 @@ public class Programs {
 
     public RainbowColorProgram getRainbowColor() {
         return this.rainbowColor.get();
+    }
+
+    public GrayscaleProgram getGrayscale() {
+        return this.grayscale.get();
     }
 
     public OutlineProgram getOutline() {
