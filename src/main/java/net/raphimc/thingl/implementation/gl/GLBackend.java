@@ -93,6 +93,8 @@ public interface GLBackend {
 
     void attachShader(final int program, final int shader);
 
+    void blendEquationSeparate(final int modeRGB, final int modeAlpha);
+
     void compileShader(final int shader);
 
     int createProgram();

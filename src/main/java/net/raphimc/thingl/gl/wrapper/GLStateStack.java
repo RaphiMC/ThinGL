@@ -35,7 +35,7 @@ public class GLStateStack {
     private final Stack<Int2BooleanMap> capabilitiesStack = new Stack<>();
     private final Stack<GLStateManager.BlendFunc> blendFuncStack = new Stack<>();
     private final IntStack depthFuncStack = new IntArrayList();
-    private final IntStack blendEquationStack = new IntArrayList();
+    private final Stack<GLStateManager.BlendEquation> blendEquationStack = new Stack<>();
     private final Stack<GLStateManager.ColorMask> colorMaskStack = new Stack<>();
     private final BooleanStack depthMaskStack = new BooleanArrayList();
     private final Stack<GLStateManager.StencilMask> stencilMaskStack = new Stack<>();
@@ -205,7 +205,7 @@ public class GLStateStack {
     }
 
     public void popBlendEquation() {
-        ThinGL.glStateManager().setBlendEquation(this.blendEquationStack.popInt());
+        ThinGL.glStateManager().setBlendEquation(this.blendEquationStack.pop());
     }
 
     public void pushColorMask() {

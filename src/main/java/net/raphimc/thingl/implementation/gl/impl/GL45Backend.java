@@ -234,6 +234,11 @@ public class GL45Backend implements GLBackend {
     }
 
     @Override
+    public void blendEquationSeparate(final int modeRGB, final int modeAlpha) {
+        GL20C.glBlendEquationSeparate(modeRGB, modeAlpha);
+    }
+
+    @Override
     public void compileShader(final int shader) {
         GL20C.glCompileShader(shader);
     }

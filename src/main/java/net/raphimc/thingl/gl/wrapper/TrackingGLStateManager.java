@@ -28,7 +28,7 @@ public class TrackingGLStateManager extends GLStateManager {
     private final Int2BooleanMap capabilities = new Int2BooleanOpenHashMap();
     private BlendFunc blendFunc;
     private Integer depthFunc;
-    private Integer blendEquation;
+    private BlendEquation blendEquation;
     private ColorMask colorMask;
     private Boolean depthMask;
     private StencilMask stencilMask;
@@ -105,7 +105,7 @@ public class TrackingGLStateManager extends GLStateManager {
     }
 
     @Override
-    public int getBlendEquation() {
+    public BlendEquation getBlendEquation() {
         if (this.blendEquation == null) {
             this.blendEquation = super.getBlendEquation();
         }
@@ -113,10 +113,11 @@ public class TrackingGLStateManager extends GLStateManager {
     }
 
     @Override
-    public void setBlendEquation(final int mode) {
-        if (this.getBlendEquation() != mode) {
-            this.blendEquation = mode;
-            super.setBlendEquation(mode);
+    public void setBlendEquation(final int modeRGB, final int modeAlpha) {
+        final BlendEquation currentBlendEquation = this.getBlendEquation();
+        if (currentBlendEquation.modeRGB() != modeRGB || currentBlendEquation.modeAlpha() != modeAlpha) {
+            this.blendEquation = new BlendEquation(modeRGB, modeAlpha);
+            super.setBlendEquation(modeRGB, modeAlpha);
         }
     }
 

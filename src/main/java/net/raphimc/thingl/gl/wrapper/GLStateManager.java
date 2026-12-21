@@ -80,12 +80,27 @@ public class GLStateManager {
         ThinGL.glBackend().depthFunc(func);
     }
 
-    public int getBlendEquation() {
-        return ThinGL.glBackend().getInteger(GL14C.GL_BLEND_EQUATION);
+    public BlendEquation getBlendEquation() {
+        return new BlendEquation(
+            ThinGL.glBackend().getInteger(GL20C.GL_BLEND_EQUATION_RGB),
+            ThinGL.glBackend().getInteger(GL20C.GL_BLEND_EQUATION_ALPHA)
+        );
+    }
+
+    public void setBlendEquation(final BlendEquation blendEquation) {
+        this.setBlendEquation(blendEquation.modeRGB, blendEquation.modeAlpha);
     }
 
     public void setBlendEquation(final int mode) {
-        ThinGL.glBackend().blendEquation(mode);
+        this.setBlendEquation(mode, mode);
+    }
+
+    public void setBlendEquation(final int modeRGB, final int modeAlpha) {
+        if (modeRGB == modeAlpha) {
+            ThinGL.glBackend().blendEquation(modeRGB);
+        } else {
+            ThinGL.glBackend().blendEquationSeparate(modeRGB, modeAlpha);
+        }
     }
 
     public ColorMask getColorMask() {
@@ -245,6 +260,9 @@ public class GLStateManager {
     }
 
     public record BlendFunc(int srcRGB, int dstRGB, int srcAlpha, int dstAlpha) {
+    }
+
+    public record BlendEquation(int modeRGB, int modeAlpha) {
     }
 
     public record ColorMask(boolean red, boolean green, boolean blue, boolean alpha) {
